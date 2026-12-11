@@ -1,0 +1,12 @@
+{
+  "name": "vite_project-with-pg-replication",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "forwardPorts": [5432, 5433],
+  "portsAttributes": {
+    "5432": { "label": "PostgreSQL Primary" },
+    "5433": { "label": "PostgreSQL Replica" }
+  }
+}

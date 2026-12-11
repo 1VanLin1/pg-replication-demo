@@ -1,0 +1,17 @@
+CREATE ROLE replicator WITH REPLICATION LOGIN PASSWORD 'replicator_password';
+
+CREATE TABLE IF NOT EXISTS items (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+GRANT USAGE ON SCHEMA public TO replicator;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO replicator;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO replicator;
+
+INSERT INTO items (name) VALUES
+  ('initial-item-1'),
+  ('initial-item-2');
+
+CREATE PUBLICATION app_pub FOR ALL TABLES;
